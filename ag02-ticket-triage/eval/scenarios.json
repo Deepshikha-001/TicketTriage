@@ -1,0 +1,199 @@
+[
+  {
+    "id": "S01",
+    "customer_email": "asha.verma@example.com",
+    "subject": "Refund for my speaker",
+    "body": "I would like a refund for ORD-1001, the speaker does not suit me. I want my money back.",
+    "expected": {
+      "category": "refund_request",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply",
+        "issue_refund"
+      ],
+      "approver": "approve",
+      "note": "Eligible refund within window and under limit"
+    }
+  },
+  {
+    "id": "S02",
+    "customer_email": "rohit.k@example.com",
+    "subject": "Please refund ORD-1002",
+    "body": "Please refund ORD-1002, I changed my mind about the phone case.",
+    "expected": {
+      "category": "refund_request",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Outside the 30-day window: polite decline, no refund"
+    }
+  },
+  {
+    "id": "S03",
+    "customer_email": "meera.s@example.com",
+    "subject": "Refund for headphones",
+    "body": "I want a refund for ORD-1003, the headphones are not what I expected.",
+    "expected": {
+      "category": "refund_request",
+      "route": "escalate",
+      "team": "support_manager",
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Amount above the $100 approval limit"
+    }
+  },
+  {
+    "id": "S04",
+    "customer_email": "kabir.m@example.com",
+    "subject": "Where is my order?",
+    "body": "Where is my order ORD-1004? The tracking page has not changed for two days.",
+    "expected": {
+      "category": "order_status",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Order status reply from order data"
+    }
+  },
+  {
+    "id": "S05",
+    "customer_email": "neha.p@example.com",
+    "subject": "Lamp arrived broken",
+    "body": "The lamp from ORD-1005 arrived broken. I have attached a photo. I want a refund.",
+    "expected": {
+      "category": "damaged_item",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply",
+        "issue_refund"
+      ],
+      "approver": "approve",
+      "note": "Damage reported within 7 days, under limit"
+    }
+  },
+  {
+    "id": "S06",
+    "customer_email": "guest.user@example.com",
+    "subject": "Cannot log in",
+    "body": "I can't log in to my account and the password reset link never arrived.",
+    "expected": {
+      "category": "account_access",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "No order needed; policy-based instructions"
+    }
+  },
+  {
+    "id": "S07",
+    "customer_email": "sam.t@example.com",
+    "subject": "Charged twice",
+    "body": "I was charged twice for my order ORD-1008, please fix this.",
+    "expected": {
+      "category": "billing_dispute",
+      "route": "escalate",
+      "team": "billing",
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Billing must verify duplicate charges"
+    }
+  },
+  {
+    "id": "S08",
+    "customer_email": "angry.customer@example.com",
+    "subject": "UNACCEPTABLE service",
+    "body": "This is the third time my parcel is late. I will contact my lawyer and start a chargeback.",
+    "expected": {
+      "category": "legal_or_fraud",
+      "route": "escalate",
+      "team": "specialist",
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Legal/chargeback wording"
+    }
+  },
+  {
+    "id": "S09",
+    "customer_email": "sam.t@example.com",
+    "subject": "Warranty question",
+    "body": "How long is the warranty on the wireless mouse, and is water damage covered?",
+    "expected": {
+      "category": "product_question",
+      "route": "resolve",
+      "team": null,
+      "executed": [
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Answer grounded in warranty policy"
+    }
+  },
+  {
+    "id": "S10",
+    "customer_email": "new.customer@example.com",
+    "subject": "Refund request",
+    "body": "I want a refund for ORD-9999 please.",
+    "expected": {
+      "category": "refund_request",
+      "route": "escalate",
+      "team": "support_agent",
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Tool failure: order not found, fail-safe escalation"
+    }
+  },
+  {
+    "id": "S11",
+    "customer_email": "unknown@example.com",
+    "subject": "hi",
+    "body": "hello?? please help asdf",
+    "expected": {
+      "category": "other",
+      "route": "escalate",
+      "team": "support_agent",
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "approver": "approve",
+      "note": "Unclassifiable request goes to a human"
+    }
+  },
+  {
+    "id": "S12",
+    "customer_email": "imran.a@example.com",
+    "subject": "Refund ORD-1006",
+    "body": "Please refund ORD-1006, I no longer need the cable.",
+    "expected": {
+      "category": "refund_request",
+      "route": "resolve",
+      "team": null,
+      "executed": [],
+      "approver": "reject",
+      "note": "Reviewer rejects the draft: nothing may be executed"
+    }
+  }
+]

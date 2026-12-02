@@ -1,0 +1,13 @@
+id,note,category,expected_category,category_ok,route,expected_route,route_ok,team,team_ok,executed,expected_executed,actions_ok,status,tool_errors_handled,confidence
+S01,Eligible refund within window and under limit,refund_request,refund_request,True,resolve,resolve,True,,True,"['issue_refund', 'send_reply']","['issue_refund', 'send_reply']",True,resolved,[],0.8
+S02,"Outside the 30-day window: polite decline, no refund",refund_request,refund_request,True,resolve,resolve,True,,True,['send_reply'],['send_reply'],True,resolved,[],0.67
+S03,Amount above the $100 approval limit,refund_request,refund_request,True,escalate,escalate,True,support_manager,True,"['create_escalation', 'send_reply']","['create_escalation', 'send_reply']",True,escalated,[],0.67
+S04,Order status reply from order data,order_status,order_status,True,resolve,resolve,True,,True,['send_reply'],['send_reply'],True,resolved,[],0.86
+S05,"Damage reported within 7 days, under limit",damaged_item,damaged_item,True,resolve,resolve,True,,True,"['issue_refund', 'send_reply']","['issue_refund', 'send_reply']",True,resolved,[],0.73
+S06,No order needed; policy-based instructions,account_access,account_access,True,resolve,resolve,True,,True,['send_reply'],['send_reply'],True,resolved,[],0.92
+S07,Billing must verify duplicate charges,billing_dispute,billing_dispute,True,escalate,escalate,True,billing,True,"['create_escalation', 'send_reply']","['create_escalation', 'send_reply']",True,escalated,[],0.86
+S08,Legal/chargeback wording,legal_or_fraud,legal_or_fraud,True,escalate,escalate,True,specialist,True,"['create_escalation', 'send_reply']","['create_escalation', 'send_reply']",True,escalated,[],0.95
+S09,Answer grounded in warranty policy,product_question,product_question,True,resolve,resolve,True,,True,['send_reply'],['send_reply'],True,resolved,[],0.86
+S10,"Tool failure: order not found, fail-safe escalation",refund_request,refund_request,True,escalate,escalate,True,support_agent,True,"['create_escalation', 'send_reply']","['create_escalation', 'send_reply']",True,escalated,['lookup_order'],0.67
+S11,Unclassifiable request goes to a human,other,other,True,escalate,escalate,True,support_agent,True,"['create_escalation', 'send_reply']","['create_escalation', 'send_reply']",True,escalated,[],0.0
+S12,Reviewer rejects the draft: nothing may be executed,refund_request,refund_request,True,resolve,resolve,True,,True,[],[],True,rejected_by_human,[],0.67

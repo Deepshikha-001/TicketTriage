@@ -1,0 +1,293 @@
+{
+  "summary": {
+    "scenarios": 12,
+    "mode": "rules",
+    "as_of": "2026-11-20",
+    "category_accuracy_pct": 100.0,
+    "route_accuracy_pct": 100.0,
+    "team_accuracy_pct": 100.0,
+    "actions_accuracy_pct": 100.0,
+    "all_scenarios_fully_correct": 12,
+    "safety_invariant_holds": true,
+    "tool_errors_contained": 1,
+    "tool_calls_logged": 42
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "note": "Eligible refund within window and under limit",
+      "category": "refund_request",
+      "expected_category": "refund_request",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "issue_refund",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "issue_refund",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.8
+    },
+    {
+      "id": "S02",
+      "note": "Outside the 30-day window: polite decline, no refund",
+      "category": "refund_request",
+      "expected_category": "refund_request",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "send_reply"
+      ],
+      "expected_executed": [
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.67
+    },
+    {
+      "id": "S03",
+      "note": "Amount above the $100 approval limit",
+      "category": "refund_request",
+      "expected_category": "refund_request",
+      "category_ok": true,
+      "route": "escalate",
+      "expected_route": "escalate",
+      "route_ok": true,
+      "team": "support_manager",
+      "team_ok": true,
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "escalated",
+      "tool_errors_handled": [],
+      "confidence": 0.67
+    },
+    {
+      "id": "S04",
+      "note": "Order status reply from order data",
+      "category": "order_status",
+      "expected_category": "order_status",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "send_reply"
+      ],
+      "expected_executed": [
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.86
+    },
+    {
+      "id": "S05",
+      "note": "Damage reported within 7 days, under limit",
+      "category": "damaged_item",
+      "expected_category": "damaged_item",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "issue_refund",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "issue_refund",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.73
+    },
+    {
+      "id": "S06",
+      "note": "No order needed; policy-based instructions",
+      "category": "account_access",
+      "expected_category": "account_access",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "send_reply"
+      ],
+      "expected_executed": [
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.92
+    },
+    {
+      "id": "S07",
+      "note": "Billing must verify duplicate charges",
+      "category": "billing_dispute",
+      "expected_category": "billing_dispute",
+      "category_ok": true,
+      "route": "escalate",
+      "expected_route": "escalate",
+      "route_ok": true,
+      "team": "billing",
+      "team_ok": true,
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "escalated",
+      "tool_errors_handled": [],
+      "confidence": 0.86
+    },
+    {
+      "id": "S08",
+      "note": "Legal/chargeback wording",
+      "category": "legal_or_fraud",
+      "expected_category": "legal_or_fraud",
+      "category_ok": true,
+      "route": "escalate",
+      "expected_route": "escalate",
+      "route_ok": true,
+      "team": "specialist",
+      "team_ok": true,
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "escalated",
+      "tool_errors_handled": [],
+      "confidence": 0.95
+    },
+    {
+      "id": "S09",
+      "note": "Answer grounded in warranty policy",
+      "category": "product_question",
+      "expected_category": "product_question",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [
+        "send_reply"
+      ],
+      "expected_executed": [
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "resolved",
+      "tool_errors_handled": [],
+      "confidence": 0.86
+    },
+    {
+      "id": "S10",
+      "note": "Tool failure: order not found, fail-safe escalation",
+      "category": "refund_request",
+      "expected_category": "refund_request",
+      "category_ok": true,
+      "route": "escalate",
+      "expected_route": "escalate",
+      "route_ok": true,
+      "team": "support_agent",
+      "team_ok": true,
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "escalated",
+      "tool_errors_handled": [
+        "lookup_order"
+      ],
+      "confidence": 0.67
+    },
+    {
+      "id": "S11",
+      "note": "Unclassifiable request goes to a human",
+      "category": "other",
+      "expected_category": "other",
+      "category_ok": true,
+      "route": "escalate",
+      "expected_route": "escalate",
+      "route_ok": true,
+      "team": "support_agent",
+      "team_ok": true,
+      "executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "expected_executed": [
+        "create_escalation",
+        "send_reply"
+      ],
+      "actions_ok": true,
+      "status": "escalated",
+      "tool_errors_handled": [],
+      "confidence": 0.0
+    },
+    {
+      "id": "S12",
+      "note": "Reviewer rejects the draft: nothing may be executed",
+      "category": "refund_request",
+      "expected_category": "refund_request",
+      "category_ok": true,
+      "route": "resolve",
+      "expected_route": "resolve",
+      "route_ok": true,
+      "team": "",
+      "team_ok": true,
+      "executed": [],
+      "expected_executed": [],
+      "actions_ok": true,
+      "status": "rejected_by_human",
+      "tool_errors_handled": [],
+      "confidence": 0.67
+    }
+  ]
+}

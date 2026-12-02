@@ -1,0 +1,92 @@
+{
+  "ORD-1001": {
+    "customer_email": "asha.verma@example.com",
+    "customer_name": "Asha",
+    "status": "delivered",
+    "delivered_date": "2026-11-10",
+    "total": 45.0,
+    "items": [
+      "Bluetooth speaker"
+    ],
+    "tracking": "TRK1001"
+  },
+  "ORD-1002": {
+    "customer_email": "rohit.k@example.com",
+    "customer_name": "Rohit",
+    "status": "delivered",
+    "delivered_date": "2026-10-05",
+    "total": 80.0,
+    "items": [
+      "Phone case",
+      "Screen guard"
+    ],
+    "tracking": "TRK1002"
+  },
+  "ORD-1003": {
+    "customer_email": "meera.s@example.com",
+    "customer_name": "Meera",
+    "status": "delivered",
+    "delivered_date": "2026-11-12",
+    "total": 250.0,
+    "items": [
+      "Noise-cancelling headphones"
+    ],
+    "tracking": "TRK1003"
+  },
+  "ORD-1004": {
+    "customer_email": "kabir.m@example.com",
+    "customer_name": "Kabir",
+    "status": "in_transit",
+    "delivered_date": null,
+    "total": 120.0,
+    "items": [
+      "Mechanical keyboard"
+    ],
+    "tracking": "TRK1004",
+    "estimated_delivery": "2026-11-23"
+  },
+  "ORD-1005": {
+    "customer_email": "neha.p@example.com",
+    "customer_name": "Neha",
+    "status": "delivered",
+    "delivered_date": "2026-11-17",
+    "total": 60.0,
+    "items": [
+      "Desk lamp"
+    ],
+    "tracking": "TRK1005"
+  },
+  "ORD-1006": {
+    "customer_email": "imran.a@example.com",
+    "customer_name": "Imran",
+    "status": "delivered",
+    "delivered_date": "2026-11-05",
+    "total": 30.0,
+    "items": [
+      "USB-C cable"
+    ],
+    "tracking": "TRK1006"
+  },
+  "ORD-1007": {
+    "customer_email": "priya.d@example.com",
+    "customer_name": "Priya",
+    "status": "processing",
+    "delivered_date": null,
+    "total": 95.0,
+    "items": [
+      "Smart watch strap"
+    ],
+    "tracking": null
+  },
+  "ORD-1008": {
+    "customer_email": "sam.t@example.com",
+    "customer_name": "Sam",
+    "status": "delivered",
+    "delivered_date": "2026-11-14",
+    "total": 70.0,
+    "items": [
+      "Wireless mouse"
+    ],
+    "tracking": "TRK1008"
+  }
+}

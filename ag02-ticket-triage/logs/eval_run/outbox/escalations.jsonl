@@ -1,0 +1,5 @@
+{"ticket_id": "S03", "team": "support_manager", "reason": "amount $250.00 exceeds the $100 approval limit", "summary": "refund_request | amount $250.00 exceeds the $100 approval limit", "created_at": "2026-11-29T03:47:16+00:00"}
+{"ticket_id": "S07", "team": "billing", "reason": "billing records must be verified by the billing team", "summary": "billing_dispute | billing records must be verified by the billing team", "created_at": "2026-11-29T03:47:16+00:00"}
+{"ticket_id": "S08", "team": "specialist", "reason": "fraud, chargeback or legal wording requires a specialist", "summary": "legal_or_fraud | fraud, chargeback or legal wording requires a specialist", "created_at": "2026-11-29T03:47:16+00:00"}
+{"ticket_id": "S10", "team": "support_agent", "reason": "order data unavailable: Order ORD-9999 not found", "summary": "refund_request | order data unavailable: Order ORD-9999 not found", "created_at": "2026-11-29T03:47:17+00:00"}
+{"ticket_id": "S11", "team": "support_agent", "reason": "request could not be classified with confidence (0.0)", "summary": "other | request could not be classified with confidence (0.0)", "created_at": "2026-11-29T03:47:17+00:00"}
